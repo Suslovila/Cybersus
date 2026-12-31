@@ -8,7 +8,6 @@ import com.suslovila.cybersus.extendedData.CustomWorldData;
 import com.suslovila.cybersus.utils.SusUtils;
 import com.suslovila.cybersus.utils.SusVec3;
 import com.suslovila.cybersus.utils.SusWorldHelper;
-import jdk.jfr.internal.test.WhiteBox;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;

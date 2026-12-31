@@ -166,7 +166,9 @@ public class ImplantEvents {
 
     @SubscribeEvent
     public void onPlayerAttackEntityEvent(AttackEntityEvent event) {
-        CybersusPlayerExtendedData.get(event.entityPlayer).implantStorage.forEachImplant((index, stack) -> {
+        CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(event.entityPlayer);
+        if (data == null || !data.implantStorage.hasAnyImplant()) return;
+        data.implantStorage.forEachImplant((index, stack) -> {
             if (stack.getItem() instanceof ItemImplant) {
                 ((ItemImplant) stack.getItem()).onPlayerAttackEntityEvent(event, event.entityPlayer, index, stack);
             }
@@ -178,7 +180,9 @@ public class ImplantEvents {
         if (!(event.entityLiving instanceof EntityPlayer)) return;
         EntityPlayer player = (EntityPlayer) event.entity;
         if (player == null) return;
-        CybersusPlayerExtendedData.get(player).implantStorage.forEachImplant((index, stack) -> {
+        CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(player);
+        if (data == null || !data.implantStorage.hasAnyImplant()) return;
+        data.implantStorage.forEachImplant((index, stack) -> {
             if (stack.getItem() instanceof ItemImplant) {
                 ((ItemImplant) stack.getItem()).onPlayerHealEvent(event, player, index, stack);
             }
@@ -191,7 +195,9 @@ public class ImplantEvents {
         if (!(event.entityLiving instanceof EntityPlayer)) return;
         EntityPlayer player = (EntityPlayer) event.entity;
         if (player == null) return;
-        CybersusPlayerExtendedData.get(player).implantStorage.forEachImplant((index, stack) -> {
+        CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(player);
+        if (data == null || !data.implantStorage.hasAnyImplant()) return;
+        data.implantStorage.forEachImplant((index, stack) -> {
             if (stack.getItem() instanceof ItemImplant) {
                 ((ItemImplant) stack.getItem()).onPlayerUpdateEvent(event, player, index, stack);
             }
@@ -203,7 +209,9 @@ public class ImplantEvents {
         if (!(event.entityLiving instanceof EntityPlayer)) return;
         EntityPlayer player = (EntityPlayer) event.entity;
         if (player == null) return;
-        CybersusPlayerExtendedData.get(player).implantStorage.forEachImplant((index, stack) -> {
+        CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(player);
+        if (data == null || !data.implantStorage.hasAnyImplant()) return;
+        data.implantStorage.forEachImplant((index, stack) -> {
             if (stack != null && stack.getItem() instanceof ItemImplant) {
                 ((ItemImplant) stack.getItem()).onPlayerHurtEventIfVictim(event, player, index, stack);
             }
@@ -215,7 +223,9 @@ public class ImplantEvents {
         if (!(event.source.getEntity() instanceof EntityPlayer)) return;
         EntityPlayer player = (EntityPlayer) event.source.getEntity();
         if (player == null) return;
-        CybersusPlayerExtendedData.get(player).implantStorage.forEachImplant((index, stack) -> {
+        CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(player);
+        if (data == null || !data.implantStorage.hasAnyImplant()) return;
+        data.implantStorage.forEachImplant((index, stack) -> {
             if (stack != null && stack.getItem() instanceof ItemImplant) {
                 ((ItemImplant) stack.getItem()).onPlayerHurtEventIfAttacker(event, player, index, stack);
             }
@@ -226,7 +236,9 @@ public class ImplantEvents {
     public void onPlayerInteract(PlayerInteractEvent event) {
         EntityPlayer player = event.entityPlayer;
         if (player == null) return;
-        CybersusPlayerExtendedData.get(player).implantStorage.forEachImplant((index, stack) -> {
+        CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(player);
+        if (data == null || !data.implantStorage.hasAnyImplant()) return;
+        data.implantStorage.forEachImplant((index, stack) -> {
             if (stack != null && stack.getItem() instanceof ItemImplant) {
                 ((ItemImplant) stack.getItem()).onPlayerInteract(event, player, index, stack);
             }
@@ -238,7 +250,9 @@ public class ImplantEvents {
         if (!(event.entityLiving instanceof EntityPlayer)) return;
         EntityPlayer player = (EntityPlayer) event.entity;
         if (player == null) return;
-        CybersusPlayerExtendedData.get(player).implantStorage.forEachImplant((index, stack) -> {
+        CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(player);
+        if (data == null || !data.implantStorage.hasAnyImplant()) return;
+        data.implantStorage.forEachImplant((index, stack) -> {
             if (stack != null && stack.getItem() instanceof ItemImplant) {
                 ((ItemImplant) stack.getItem()).onPlayerDeathEvent(event, player, index, stack);
             }
@@ -250,7 +264,9 @@ public class ImplantEvents {
         if (!(event.entityLiving instanceof EntityPlayer)) return;
         EntityPlayer player = (EntityPlayer) event.entity;
         if (player == null) return;
-        CybersusPlayerExtendedData.get(player).implantStorage.forEachImplant((index, stack) -> {
+        CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(player);
+        if (data == null || !data.implantStorage.hasAnyImplant()) return;
+        data.implantStorage.forEachImplant((index, stack) -> {
             if (stack != null && stack.getItem() instanceof ItemImplant) {
                 ((ItemImplant) stack.getItem()).onPlayerBeingAttackedEvent(event, player, index, stack);
             }
@@ -262,7 +278,9 @@ public class ImplantEvents {
         if (!(event.entityLiving instanceof EntityPlayer)) return;
         EntityPlayer player = (EntityPlayer) event.entity;
         if (player == null) return;
-        CybersusPlayerExtendedData.get(player).implantStorage.forEachImplant((index, stack) -> {
+        CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(player);
+        if (data == null || !data.implantStorage.hasAnyImplant()) return;
+        data.implantStorage.forEachImplant((index, stack) -> {
             if (stack != null && stack.getItem() instanceof ItemImplant) {
                 ((ItemImplant) stack.getItem()).onPlayerSetAttackTargetEvent(event, player, index, stack);
             }
@@ -274,7 +292,9 @@ public class ImplantEvents {
     public void onBlockBreak(BlockEvent.BreakEvent event) {
         EntityPlayer player = event.getPlayer();
         if (player == null) return;
-        CybersusPlayerExtendedData.get(player).implantStorage.forEachImplant((index, stack) -> {
+        CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(player);
+        if (data == null || !data.implantStorage.hasAnyImplant()) return;
+        data.implantStorage.forEachImplant((index, stack) -> {
             if (stack != null && stack.getItem() instanceof ItemImplant) {
                 ((ItemImplant) stack.getItem()).onBreakBlockEvent(event, player, index, stack);
             }

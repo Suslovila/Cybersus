@@ -45,15 +45,33 @@ public class ImplantStorage implements IInventory {
         this.player = new WeakReference<>(player);
     }
 
-    public void forEachImplant(BiConsumer<Integer, ItemStack> lambda) {
-        Arrays.stream(implantsByType).forEach(implantTypeHolder -> {
-            for (int indexInType = 0; indexInType < implantTypeHolder.implants.length; indexInType++) {
-                ItemStack implant = implantTypeHolder.implants[indexInType];
-                if (implant != null) {
-                    lambda.accept(ImplantType.getFirstSlotIndexOf(implantTypeHolder.implantType) + indexInType, implant);
+    public boolean hasAnyImplant() {
+        for (int i = 0; i < implantsByType.length; i++) {
+            ItemStack[] stacks = implantsByType[i].implants;
+            for (int j = 0; j < stacks.length; j++) {
+                if (stacks[j] != null) {
+                    return true;
                 }
             }
-        });
+        }
+        return false;
+    }
+
+    public void forEachImplant(BiConsumer<Integer, ItemStack> lambda) {
+        for (int i = 0; i < implantsByType.length; i++) {
+            ImplantTypeHolder implantTypeHolder = implantsByType[i];
+            ItemStack[] stacks = implantTypeHolder.implants;
+            int firstSlot = -1;
+            for (int indexInType = 0; indexInType < stacks.length; indexInType++) {
+                ItemStack implant = stacks[indexInType];
+                if (implant != null) {
+                    if (firstSlot < 0) {
+                        firstSlot = ImplantType.getFirstSlotIndexOf(implantTypeHolder.implantType);
+                    }
+                    lambda.accept(firstSlot + indexInType, implant);
+                }
+            }
+        }
     }
 
     public void forEachImplant(BiConsumer<Integer, ItemStack> lambda, ImplantType type) {
@@ -77,14 +95,20 @@ public class ImplantStorage implements IInventory {
     }
 
     public <T> void forEachImplant(TriConsumer<Integer, ItemStack, T> lambda, T element) {
-        Arrays.stream(implantsByType).forEach(implantTypeHolder -> {
-            for (int indexInType = 0; indexInType < implantTypeHolder.implants.length; indexInType++) {
-                ItemStack implant = implantTypeHolder.implants[indexInType];
+        for (int i = 0; i < implantsByType.length; i++) {
+            ImplantTypeHolder implantTypeHolder = implantsByType[i];
+            ItemStack[] stacks = implantTypeHolder.implants;
+            int firstSlot = -1;
+            for (int indexInType = 0; indexInType < stacks.length; indexInType++) {
+                ItemStack implant = stacks[indexInType];
                 if (implant != null) {
-                    lambda.accept(ImplantType.getFirstSlotIndexOf(implantTypeHolder.implantType) + indexInType, implant, element);
+                    if (firstSlot < 0) {
+                        firstSlot = ImplantType.getFirstSlotIndexOf(implantTypeHolder.implantType);
+                    }
+                    lambda.accept(firstSlot + indexInType, implant, element);
                 }
             }
-        });
+        }
     }
 
     public <T> void forEachImplant(TriConsumer<Integer, ItemStack, T> lambda, T element, ItemImplant implantClass) {

@@ -26,7 +26,33 @@ public class CustomWorldData extends WorldSavedData {
     public static final String TAG_PROCESS_TYPE_NAME = "process_type";
     public static final String TAG_PROCESS_UUID = "process_uuid";
 
+    private static java.lang.ref.WeakReference<World> cachedClientWorld;
+    private static CustomWorldData cachedClientData;
+    private static final java.util.WeakHashMap<World, CustomWorldData> SERVER_CACHE = new java.util.WeakHashMap<>();
+
     public static CustomWorldData getCustomData(World world) {
+        if (world.isRemote) {
+            if (cachedClientWorld != null && cachedClientWorld.get() == world && cachedClientData != null) {
+                return cachedClientData;
+            }
+            int dimensionId = world.provider.dimensionId;
+            String name = Cybersus.MOD_ID + "_" + dimensionId;
+            CustomWorldData data = (CustomWorldData) world.perWorldStorage.loadData(CustomWorldData.class, name);
+            if (data == null) {
+                data = new CustomWorldData(name);
+                data.markDirty();
+                world.perWorldStorage.setData(name, data);
+            }
+            cachedClientWorld = new java.lang.ref.WeakReference<>(world);
+            cachedClientData = data;
+            return data;
+        }
+        synchronized (SERVER_CACHE) {
+            CustomWorldData cached = SERVER_CACHE.get(world);
+            if (cached != null) {
+                return cached;
+            }
+        }
         int dimensionId = world.provider.dimensionId;
         String name = Cybersus.MOD_ID + "_" + dimensionId;
         CustomWorldData data = (CustomWorldData) world.perWorldStorage.loadData(CustomWorldData.class, name);
@@ -35,7 +61,18 @@ public class CustomWorldData extends WorldSavedData {
             data.markDirty();
             world.perWorldStorage.setData(name, data);
         }
+        synchronized (SERVER_CACHE) {
+            SERVER_CACHE.put(world, data);
+        }
         return data;
+    }
+
+    public boolean hasAnyProcess() {
+        if (processesMapsByType.isEmpty()) return false;
+        for (HashMap<UUID, WorldProcess> map : processesMapsByType.values()) {
+            if (!map.isEmpty()) return true;
+        }
+        return false;
     }
 
 //    public HashMap<UUID, Process> processes = new HashMap<>();

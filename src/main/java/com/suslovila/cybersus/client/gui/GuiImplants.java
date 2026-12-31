@@ -50,7 +50,7 @@ public class GuiImplants {
 
             if (!shouldRenderGui) return;
             CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(Minecraft.getMinecraft().thePlayer);
-            if (data == null) return;
+            if (data == null || !data.implantStorage.hasAnyImplant()) return;
             ItemStack currentImplant = data.implantStorage.getStackInSlot(currentImplantSlotId);
 
             GL11.glPushAttrib(GL11.GL_LIGHTING);
