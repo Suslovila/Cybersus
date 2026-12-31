@@ -36,22 +36,23 @@ public class ClientImplantEvents {
         if (currentPlayer == null) return;
         World world = currentPlayer.worldObj;
         List<EntityPlayer> players = world.playerEntities;
-        players.forEach(player -> {
-            GL11.glPushMatrix();
-            SusGraphicHelper.translateFromPlayerTo(SusGraphicHelper.getRenderPos(player, event.partialTicks), event.partialTicks);
+        for (int i = 0, n = players.size(); i < n; i++) {
+            EntityPlayer player = players.get(i);
             CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(player);
-            if (data != null) {
-                CybersusPlayerExtendedData.get(player).implantStorage.forEachImplant((index, stack) -> {
+            if (data != null && data.implantStorage.hasAnyImplant()) {
+                GL11.glPushMatrix();
+                SusGraphicHelper.translateFromPlayerTo(SusGraphicHelper.getRenderPos(player, event.partialTicks), event.partialTicks);
+                data.implantStorage.forEachImplant((index, stack) -> {
                     if (stack.getItem() instanceof ItemImplant) {
                         ((ItemImplant) stack.getItem()).onRenderWorldLastEvent(event, player, index, stack);
                     }
                 });
+                GL11.glPopMatrix();
             }
-            GL11.glPopMatrix();
-        });
+        }
 
         CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(currentPlayer);
-        if (data != null) {
+        if (data != null && data.implantStorage.hasAnyImplant()) {
             data.implantStorage.forEachImplant((index, stack) -> {
                 if (stack.getItem() instanceof ItemImplant) {
                     ((ItemImplant) stack.getItem()).onRenderWorldLastEventIndividually(event, currentPlayer, index, stack);
@@ -67,7 +68,7 @@ public class ClientImplantEvents {
         if (currentPlayer == null) return;
 
         CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(currentPlayer);
-        if (data != null) {
+        if (data != null && data.implantStorage.hasAnyImplant()) {
             data.implantStorage.forEachImplant((index, stack) -> {
                 if (stack.getItem() instanceof ItemImplant) {
                     ((ItemImplant) stack.getItem()).onRenderPlayerEvent(event, currentPlayer, index, stack);
@@ -81,7 +82,9 @@ public class ClientImplantEvents {
     public void onRenderHandEvent(RenderHandEvent event) {
         EntityPlayer player = Minecraft.getMinecraft().thePlayer;
         if (player == null) return;
-        CybersusPlayerExtendedData.get(player).implantStorage.forEachImplant((index, stack) -> {
+        CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(player);
+        if (data == null || !data.implantStorage.hasAnyImplant()) return;
+        data.implantStorage.forEachImplant((index, stack) -> {
             if (stack.getItem() instanceof ItemImplant) {
                 ((ItemImplant) stack.getItem()).onRenderHandEvent(event, player, index, stack);
             }
@@ -93,7 +96,7 @@ public class ClientImplantEvents {
 
         EntityPlayer player = event.entityPlayer;
         CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(event.entityPlayer);
-        if (data != null) {
+        if (data != null && data.implantStorage.hasAnyImplant()) {
             data.implantStorage.forEachImplant((index, stack) -> {
                 if (stack.getItem() instanceof ItemImplant) {
                     ((ItemImplant) stack.getItem()).onRenderPlayerEventEquipment(event, player, index, stack, RenderHelper.RenderType.BODY, EventPriority.HIGHEST);
@@ -127,7 +130,7 @@ public class ClientImplantEvents {
 
         EntityPlayer player = event.entityPlayer;
         CybersusPlayerExtendedData data = CybersusPlayerExtendedData.get(event.entityPlayer);
-        if (data != null) {
+        if (data != null && data.implantStorage.hasAnyImplant()) {
             data.implantStorage.forEachImplant((index, stack) -> {
                 if (stack.getItem() instanceof ItemImplant) {
                     ((ItemImplant) stack.getItem()).onRenderPlayerEventEquipment(event, player, index, stack, RenderHelper.RenderType.BODY, EventPriority.NORMAL);

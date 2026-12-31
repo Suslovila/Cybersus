@@ -14,6 +14,14 @@ public class ParticleRenderDispatcher {
 
     // Called from onRenderWorldLast since that was already registered.
     public static void dispatch() {
+        if (FXBrokenSoul.queuedRenders.isEmpty()
+                && FXBrokenSoul.queuedDepthIgnoringRenders.isEmpty()
+                && FXShadowDrop.queuedRenders.isEmpty()
+                && FXShadowDrop.queuedDepthIgnoringRenders.isEmpty()
+                && FXGravity.queuedRenders.isEmpty()
+                && FXGravity.queuedDepthIgnoringRenders.isEmpty()) {
+            return;
+        }
         Tessellator tessellator = Tessellator.instance;
         GL11.glPushMatrix();
         GL11.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
@@ -60,6 +68,9 @@ public class ParticleRenderDispatcher {
     ArrayDeque<FXBase> queuedDepthIgnoringRenders,
     ResourceLocation texture
     ) {
+        if (queuedRenders.isEmpty() && queuedDepthIgnoringRenders.isEmpty()) {
+            return;
+        }
         GL11.glColor4f(1.0f, 1.0f, 1.0f, 1f);
         Minecraft.getMinecraft().renderEngine.bindTexture(texture);
         if (!queuedRenders.isEmpty()) {

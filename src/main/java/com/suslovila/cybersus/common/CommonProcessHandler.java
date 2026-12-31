@@ -22,6 +22,7 @@ public class CommonProcessHandler {
     public void worldTick(TickEvent.WorldTickEvent event) {
         if (event.phase == TickEvent.Phase.END) {
             CustomWorldData customWorldData = CustomWorldData.getCustomData(event.world);
+            if (!customWorldData.hasAnyProcess()) return;
             customWorldData.foreachProcess((uuid, process) -> {
                 process.tickServer(event);
             });
